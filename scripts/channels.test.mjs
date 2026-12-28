@@ -14,9 +14,14 @@ afterEach(() => folders.splice(0).forEach((dir) => rmSync(dir, { recursive: true
 const BASE = 'https://github.com/iyaanai/releases/releases/download/';
 const empty = Buffer.from(JSON.stringify({ version: '0.0.0', notes: '', platforms: {} }));
 
-/** GitHub, as the scripts use it. `fail` names a step that breaks once, as a lost connection would. */
-function fakeGithub({ channels = true, fail } = {}) {
+/**
+ * GitHub, as the scripts use it. `fail` names a step that breaks once, as a lost connection would. For `staleFor`
+ * seconds after a file is replaced, everyone else still gets the old copy.
+ */
+function fakeGithub({ channels = true, fail, staleFor = 0 } = {}) {
   const releases = new Map();
+  let clock = 0;
+  const old = new Map();
   if (channels) {
     releases.set('channels', { isDraft: false, assets: new Map([['stable.json', empty], ['beta.json', empty]]) });
   }
@@ -33,7 +38,9 @@ function fakeGithub({ channels = true, fail } = {}) {
     steps,
     channel: (name) => JSON.parse(releases.get('channels').assets.get(`${name}.json`)).version,
     log: () => undefined,
-    wait: async () => undefined,
+    wait: async (ms) => {
+      clock += ms / 1000;
+    },
     release: async (tag) => releases.get(tag) ?? null,
     createDraft: async (tag, { dir, files }) => {
       releases.set(tag, { isDraft: true, isPrerelease: true, assets: new Map(files.map((name) => [name, readFileSync(join(dir, name))])) });
@@ -55,12 +62,15 @@ function fakeGithub({ channels = true, fail } = {}) {
     download: async (tag, name) => releases.get(tag).assets.get(name),
     replaceAsset: async (tag, name, bytes) => {
       did(`upload ${name}`);
+      old.set(`${tag}/${name}`, { bytes: releases.get(tag).assets.get(name), until: clock + staleFor });
       releases.get(tag).assets.set(name, bytes);
     },
     fetchPublic: async (url) => {
       assert.ok(url.startsWith(BASE), url);
       const [tag, name] = url.slice(BASE.length).split('/');
       const release = releases.get(tag);
+      const copy = old.get(`${tag}/${name}`);
+      if (copy && clock < copy.until) return copy.bytes;
       // A draft is invisible to everyone else.
       return release && !release.isDraft ? (release.assets.get(name) ?? null) : null;
     },
@@ -168,6 +178,21 @@ test('stops when GitHub holds or shows something else than was checked', async (
   shown.fetchPublic = async (url) => (url.endsWith('setup.exe') ? Buffer.from('changed') : real(url));
   await assert.rejects(publishToBeta(shown, release('1.1.0')), /not what was published/);
   assert.equal(shown.channel('beta'), '0.0.0');
+});
+
+test('waits while GitHub still serves the old copy of a channel, and gives up in the end', async () => {
+  const slow = fakeGithub({ staleFor: 90 });
+  await publishToBeta(slow, release('1.1.0-beta.1'));
+  assert.equal(slow.channel('beta'), '1.1.0-beta.1');
+  await assert.rejects(publishToBeta(fakeGithub({ staleFor: 3_600 }), release('1.1.0')), /beta\.json is still not what was published/);
+});
+
+test('an old public copy never moves a channel back', async () => {
+  const github = fakeGithub({ staleFor: 90 });
+  // As a run that stopped right after its upload leaves it: the channel names 1.2.0, and the public copy doesn't yet.
+  await github.replaceAsset('channels', 'beta.json', Buffer.from(JSON.stringify({ version: '1.2.0' })));
+  await publishToBeta(github, release('1.1.0'));
+  assert.equal(github.channel('beta'), '1.2.0');
 });
 
 test('says so when the repository isn’t set up', async () => {

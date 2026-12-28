@@ -15,19 +15,24 @@ import {
 
 const same = (a, b) => a !== null && Buffer.compare(a, b) === 0;
 
-/** Public files can take a moment to appear, and a replaced one to change. */
+const PUBLIC_WAIT_S = 300;
+
+/** Public files can take a moment to appear, and GitHub goes on serving the old copy of a replaced one for a minute. */
 async function publicFile(github, url, expected) {
-  for (let attempt = 0; ; attempt++) {
+  for (let waited = 0; ; waited += 5) {
     const bytes = await github.fetchPublic(url);
     if (same(bytes, expected)) return;
-    if (attempt === 5) throw new ReleaseError(`${url} is not what was published`);
+    if (waited >= PUBLIC_WAIT_S) throw new ReleaseError(`${url} is still not what was published, after ${waited} s`);
     await github.wait(5_000);
   }
 }
 
-/** The version a channel names now; 0.0.0 before its first one. */
+/**
+ * The version a channel names now; 0.0.0 before its first one. Read through GitHub's API: the public copy can be a
+ * minute old, and trusting it could move a channel back.
+ */
 async function channelNow(github, channel) {
-  const bytes = await github.fetchPublic(assetUrl(CHANNELS_TAG, `${channel}.json`));
+  const bytes = await github.download(CHANNELS_TAG, `${channel}.json`);
   return { bytes, version: bytes ? JSON.parse(bytes.toString('utf8')).version : '0.0.0' };
 }
 

@@ -42,9 +42,15 @@ export function github({ repo = RELEASE_REPO, log = (line) => process.stdout.wri
     async markStable(tag) {
       gh('release', 'edit', tag, '--prerelease=false', '--latest');
     },
+    /** A release's file as it is now, or null without it. */
     async download(tag, name) {
       return inTemp((dir) => {
-        gh('release', 'download', tag, '--pattern', name, '--dir', dir);
+        try {
+          gh('release', 'download', tag, '--pattern', name, '--dir', dir);
+        } catch (error) {
+          if (/no assets match/i.test(String(error.stderr))) return null;
+          throw error;
+        }
         return readFileSync(join(dir, name));
       });
     },
