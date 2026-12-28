@@ -10,6 +10,8 @@ import { parseArgs } from 'node:util';
 import { checksumListed } from './release-files.mjs';
 import { assertReleaseVersion, assetUrl, installerName } from './versions.mjs';
 
+// PowerShell 7 hands its module path down, and Windows PowerShell then can't load its own modules.
+delete process.env.PSModulePath;
 const { values } = parseArgs({ options: { from: { type: 'string' }, to: { type: 'string' }, channel: { type: 'string' } } });
 const local = process.env.LOCALAPPDATA ?? '';
 const installDir = join(local, 'IyaanAI');
