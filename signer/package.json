@@ -1,0 +1,8 @@
+{
+  "name": "iyaanai-release-signer",
+  "private": true,
+  "description": "The one program that signs an update: the Tauri CLI, at a fixed version (ADR-075).",
+  "dependencies": {
+    "@tauri-apps/cli": "2.12.4"
+  }
+}

@@ -1,0 +1,54 @@
+name: Promote to Stable
+
+# Offers a version that is already on Beta to everyone (ADR-075). Nothing is built or signed again: the installer and
+# its signature are the ones the testers have. The `production` environment asks the owner first.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A published version without a pre-release part, such as 1.1.0
+        required: true
+        type: string
+      allow_unsigned:
+        description: The installer has no Authenticode signature, and I accept that Windows will warn about it (ADR-038)
+        required: true
+        default: false
+        type: boolean
+
+run-name: Promote ${{ inputs.version }} to Stable
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  promote:
+    name: Promote
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: write
+    concurrency:
+      group: channels
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          ALLOW_UNSIGNED: ${{ inputs.allow_unsigned }}
+        run: |
+          if [ "$ALLOW_UNSIGNED" = "true" ]; then
+            node scripts/cli.mjs promote --version "$VERSION" --allow-unsigned
+          else
+            node scripts/cli.mjs promote --version "$VERSION"
+          fi

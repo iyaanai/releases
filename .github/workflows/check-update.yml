@@ -1,0 +1,44 @@
+name: Check an update
+
+# Installs a published version on a clean Windows and updates it from the real channel, as a user would (ADR-075). It
+# reads only what anyone can, and changes nothing here.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: The published version to start from, such as 1.1.0-beta.1
+        required: true
+        type: string
+      to:
+        description: The version the channel should offer
+        required: true
+        type: string
+      channel:
+        description: The channel to read
+        required: true
+        default: beta
+        type: choice
+        options: [beta, stable]
+
+run-name: Update ${{ inputs.from }} to ${{ inputs.to }} on ${{ inputs.channel }}
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - shell: bash
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          CHANNEL: ${{ inputs.channel }}
+        run: node scripts/check-update.mjs --from "$FROM" --to "$TO" --channel "$CHANNEL"
