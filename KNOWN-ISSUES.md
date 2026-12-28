@@ -1,4 +1,4 @@
-# Known issues (1.0.0-beta.1)
+# Known issues (1.0.0 betas)
 
 | Issue | What happens | What to do |
 |---|---|---|
