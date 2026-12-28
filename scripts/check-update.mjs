@@ -87,12 +87,16 @@ async function connect() {
   };
 }
 
+// In an app that runs as administrator, as everything does here, WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
+// and takes the port only from the machine's policy.
+execFileSync('reg.exe', [
+  'add',
+  'HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments',
+  ...['/v', 'iyaanai.exe', '/t', 'REG_SZ', '/d', `--remote-debugging-port=${CDP_PORT}`, '/f'],
+]);
+
 async function open() {
-  spawn(exe, [], {
-    detached: true,
-    stdio: 'ignore',
-    env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${CDP_PORT}` },
-  }).unref();
+  spawn(exe, [], { detached: true, stdio: 'ignore' }).unref();
   const page = await connect();
   const session = await until(async () => {
     const answer = await page.invoke('get_session');
