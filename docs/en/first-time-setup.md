@@ -1,13 +1,13 @@
 # First-time setup
 
-The setup opens by itself the first time IyaanAI starts. **Skip** keeps your place, and **Settings > Setup** opens it again at any time. Nothing downloads without your yes.
+The setup opens by itself the first time IyaanAI starts. **Skip for now** keeps your place, and **Settings > Advanced > Setup** opens it again at any time. Nothing downloads without your yes.
 
 ## 1. Choose how IyaanAI thinks
 - **Local (recommended):** a model runs on your PC through Ollama, and nothing leaves your PC.
   1. Install Ollama from [ollama.com](https://ollama.com) and start it.
   2. IyaanAI shows your hardware and the model sizes that fit.
   3. Under **Models to download**, press **Download** next to a model and agree to its size. `bge-m3` (about 1.2 GB) is needed for memory recall. A chat model is needed too: `qwen3.5:9b` (about 6.6 GB), the one IyaanAI 1.0 was tested with; see [models.md](models.md).
-- **Online:** OpenAI, Google Gemini or Claude, with your own API key. **Off in the 1.0 beta** until they're verified; once on, add the key in **Settings > AI Provider**, then switch to Online. IyaanAI asks before it leaves Local mode.
+- **Online:** OpenAI, Google Gemini or Claude, with your own API key. Add the key in **Settings > AI models > API keys** and set a **Cloud budget** there, then switch to Online: requests cost money on your account. IyaanAI asks before it leaves Local mode. OpenAI and Claude haven't been checked with a real account yet; see [models.md](models.md).
 
 ## 2. Test your microphone
 - Voice is optional; text chat works without it.

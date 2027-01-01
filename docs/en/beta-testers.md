@@ -27,14 +27,14 @@ The setup checks your PC and Ollama. In it, or later in the **Model Center**, do
 Each download starts only after you agree to its name and size. Voice is a separate download (about 5 GB) in the AI Assistant's voice settings. **It can't be downloaded yet:** the licences of its parts are still being checked. Until then, type.
 
 ## Cloud models (optional)
-IyaanAI starts in **Local** mode: everything runs on your PC through Ollama. If you have your own OpenAI, Gemini or Claude API key, you can enter it in **Settings > AI Provider** (it is kept in Windows-protected storage) and choose **Online** or **Hybrid** mode. IyaanAI asks before leaving Local mode. Set a budget cap first: cloud requests cost money on your account. This path hasn't yet been checked with real accounts, so tell us what happens.
+IyaanAI starts in **Local** mode: everything runs on your PC through Ollama. If you have your own OpenAI, Gemini or Claude API key, you can enter it in **Settings > AI models > API keys** (it is kept in Windows-protected storage) and choose **Online** or **Hybrid** mode. IyaanAI asks before leaving Local mode. Set a budget cap first: cloud requests cost money on your account. OpenAI and Claude haven't been checked with a real account yet, so tell us what happens.
 
 ## What is off in this beta
 - **Voice,** until its download is out (see above).
 - Talking over IyaanAI while it speaks, and the "Hey Iyaan" wake word. See [Known issues](../../KNOWN-ISSUES.md).
 
 ## Updates
-IyaanAI looks for a newer beta once a day and tells you in **Settings > Updates**. Nothing installs until you press **Install**. Turn **Get beta versions** on there: otherwise you only get stable versions once the first one is installed.
+IyaanAI looks for a newer beta once a day and tells you in **Settings > Advanced > Updates**. Nothing installs until you press **Install and restart**. Turn **Get beta versions** on there: otherwise you only get stable versions once the first one is installed.
 
 ## What to try
 Use it for your own everyday things, in Bangla and in English:
@@ -45,9 +45,9 @@ Use it for your own everyday things, in Bangla and in English:
 5. **Files & Projects, routines and reminders, the Model Center, the System Monitor.**
 
 ## Telling us what happened
-1. Open **Settings**, and under **System information** press **Create support file**. It is saved in `Documents\IyaanAI`.
+1. Open **Settings > Advanced > About this install** and press **Create support file**. It is saved in `Documents\IyaanAI`.
 2. Open it and read it. It holds versions, settings that say nothing personal, service states and recent log lines; your user name and home folder are replaced. Remove anything you don't want to share.
 3. Send it to the person who invited you, with what you did, what you expected and what happened instead. A screenshot helps.
 
 ## Your data
-Everything stays on your PC, in `%LOCALAPPDATA%\com.iyaanai.desktop\data`. **Settings > Data > Export** saves a copy. Uninstalling keeps your data unless you tick **Delete the application data**.
+Everything stays on your PC, in `%LOCALAPPDATA%\com.iyaanai.desktop\data`. **Settings > Privacy > Export and import** saves a copy. Uninstalling keeps your data unless you tick **Delete the application data**.

@@ -1,17 +1,19 @@
 # Privacy and security
 
-The full policy is in **Settings > Legal > Privacy policy**. In short:
+The full policy is in **Settings > Advanced > About this install**, under **Legal**. In short:
 
 ## Your data stays on your PC
 - **No account, no telemetry:** IyaanAI sends no usage data or crash reports to anyone.
 - **What stays local:** conversations, memories, settings, the file index, tasks and the audit log, all in `%LOCALAPPDATA%\com.iyaanai.desktop\data`.
 - **API keys:** encrypted by Windows for your account. They are never written to the database, logs or exports, and never given to the AI engine.
-- **Voice:** recognised and spoken on your PC. Audio isn't stored.
+- **Voice:** what you say is recognised on your PC, always. Replies are spoken there too, unless you choose an ElevenLabs voice. Audio isn't stored.
 
 ## When something leaves your PC
 Only after your choice:
 - **Online or Hybrid mode:** your messages go to the provider you chose.
 - **Cloud data permissions:** each of them separately sends agents' tool results, file passages, the text of another app's window or a screenshot to that provider. Claude has its own, apart from OpenAI and Gemini.
+- **An ElevenLabs voice, if you choose one:** the text of what IyaanAI says aloud goes to ElevenLabs, with your own key. What you say doesn't.
+- **An engine such as Claude Code, if you turn one on:** each step's brief, after you approved it.
 - **Browser actions you approve.**
 - **Downloads you agree to:** models and the voice pack.
 - **A daily update check** with GitHub.

@@ -12,16 +12,16 @@ IyaanAI talks to [Ollama](https://ollama.com) on your PC, at `http://127.0.0.1:1
 - Without `bge-m3`, chat still works, but only recent messages are remembered; the Memory screen says so.
 
 ## Cloud models (optional)
-**Off in the 1.0 beta:** OpenAI, Gemini and Claude can't be chosen until they're verified with real accounts. Settings says so. The steps below apply once they're turned on.
+Requests to these cost money on your own account. **How far they were checked:** Gemini with a real key; OpenAI and Claude only against a test server so far. Set a budget before you use one, and tell us what happens.
 
-1. Open **Settings > AI Provider**, choose OpenAI, Gemini or Claude and paste your API key. A Claude key comes from the Anthropic Console and is paid there; a Claude subscription doesn't cover it. It is stored encrypted by Windows for your account. It is never shown again, and never saved in IyaanAI's database or logs.
-2. Choose a model, then set a **daily and monthly budget**. IyaanAI warns at 80% and stops at the cap.
+1. Open **Settings > AI models** and paste your key under **API keys**. A Claude key comes from the Anthropic Console and is paid there; a Claude subscription doesn't cover it. It is stored encrypted by Windows for your account. It is never shown again, and never saved in IyaanAI's database or logs.
+2. Choose the provider and a model under **AI provider and model**, then set a daily and a monthly cap under **Cloud budget**. IyaanAI warns at 80% and stops at the cap.
 3. Switch the mode to **Online**, or to **Hybrid** (local first, cloud when Ollama is unavailable). IyaanAI asks first.
 4. Agents' tool results, passages from your files and screenshots go to the cloud only if you allow each one in **Permission Center > Cloud data**. Claude has its own permissions there.
 
 ## Other agents as engines (1.1 preview)
 If you already use an agent such as Claude Code, IyaanAI can give it one step of a task it planned. IyaanAI stays the one you talk to.
-1. Open **Settings > Integrations > Engines** and press **Look for engines on this PC**. Nothing starts yet.
+1. Open **Settings > Advanced > Integrations (MCP servers)** and press, under **Engines**, **Look for engines on this PC**. Nothing starts yet.
 2. Press **Check**: the agent starts once, walled in, and lists its tools. Its model is asked nothing.
 3. Press **Sign in** if it says you aren't signed in. Its maker's own sign-in opens in a window of its own; finish there, then Check again. IyaanAI never sees your login.
 4. Read where it sends work, tick the consent, and turn it on. Choose it for a role, or for one step on the plan card.

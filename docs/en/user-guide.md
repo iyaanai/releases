@@ -8,7 +8,7 @@ Every screen is in the top bar's **All screens** menu.
 - **Type** in the **AI Assistant** or on the Overview, and press Enter. **Esc** or **Ctrl+.** stops a reply.
 - **Push-to-talk:** hold **Ctrl+M**, speak, and let go.
 - **Conversation mode:** press **Start conversation**. IyaanAI listens, answers aloud, then listens again. It ends when you say goodbye, press Stop, or stay silent for a few seconds. The microphone indicator shows whenever it listens.
-- **Quick Command Bar:** **Ctrl+Shift+Space** from anywhere opens a small bar. Use it to ask, open a screen, start a routine, or open an app or file. The shortcut can be changed in Settings.
+- **Quick Command Bar:** **Ctrl+Shift+Space** from anywhere opens a small bar. Use it to ask, open a screen, start a routine, or open an app or file. The shortcut can be changed in **Settings > General**.
 
 ## Memory
 - Say or type **"remember that …"** or **"… মনে রাখো"** to save a fact, and **"forget that …"** or **"… ভুলে যাও"** to remove one.
@@ -58,14 +58,10 @@ Open and close apps, work with files, use the browser in IyaanAI's own profile, 
 - **Model Center:** the models, their speed, usage and cost.
 
 ## Settings
-- AI provider, mode and budget
-- Voice
-- Language and theme
-- Personality
-- Memory
-- Folders
-- **Data:** export and import, protected with a passphrase
-- **Updates**
-- **Start at sign-in**
-- **Support file**, for asking for help
-- **Legal:** licence, privacy and third-party notices
+Six groups. Press **/** there to search them all.
+- **General:** language, theme, **Start at sign-in**, notifications, and the Quick Command Bar's shortcut.
+- **Account:** the name IyaanAI calls you by, and security.
+- **AI models:** the AI mode, the provider and model, API keys, personality and the **Cloud budget**.
+- **Voice:** microphone and speaker, how it speaks, and **Interrupt by talking**.
+- **Privacy:** memory, allowed folders, permissions, and **Export and import**, protected with a passphrase.
+- **Advanced:** performance, integrations, **Updates**, **Setup**, and **About this install** with the support file, the licence, the privacy policy and the third-party notices.

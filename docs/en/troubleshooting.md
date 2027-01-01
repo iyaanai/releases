@@ -12,8 +12,9 @@ IyaanAI's window talks to a service on your own PC. If the service stops, the wi
 | What you see | What to do |
 |---|---|
 | "AI provider unavailable" (`PROVIDER_001`) | Start Ollama. IyaanAI tries once more by itself after a short failure. |
+| "Agent engine unavailable" (`ENGINE_001`) | In 1.0.0-beta.1 and beta.2 this happens on PCs without the Microsoft Visual C++ runtime: install 1.0.0-beta.3 or later over it. In a later version, quit IyaanAI from the tray and start it again. |
 | "Model not found" (`PROVIDER_003`) | Download the model in the **Model Center**, or choose one you have with **Use for chat**. |
-| "Daily budget cap reached" (`BUDGET_001`) | Wait until tomorrow, or raise the cap in **Settings**. |
+| "Daily budget cap reached" (`BUDGET_001`) | Wait until tomorrow, or raise the cap in **Settings > AI models > Cloud budget**. |
 | Answers forget older facts | Memory recall needs `bge-m3`; download it in the **Model Center**. Check that memory is on in **Memory & Skills**. |
 
 ## Voice
@@ -35,12 +36,15 @@ IyaanAI's window talks to a service on your own PC. If the service stops, the wi
 | "IyaanAI couldn't see whether you took over" (`INPUT_003`) | A window that runs as administrator was in front. Click another window, then ask again. |
 | Code doesn't run (`SANDBOX_003`) | Running code needs Docker Desktop, started. Without it, nothing runs. |
 
+## IyaanAI doesn't open
+The first start after an install or an update can take up to about 40 seconds. If there is no window after two minutes, end **IyaanAI** in Task Manager and start it again from the Start menu. Your data is safe.
+
 ## Updates
 - "Couldn't check for updates" (`UPDATE_001`): IyaanAI tries again tomorrow, or press **Check now**.
 - "A task is still running" (`UPDATE_003`): install after it ends, or stop it in the **Task Center**.
 
 ## Asking for help
-1. Open **Settings**, and under **System information** press **Create support file**.
+1. Open **Settings > Advanced > About this install** and press **Create support file**.
 2. The file is saved in `Documents\IyaanAI`. It holds versions, settings that say nothing personal, the services' states and the end of the service's log. It never holds conversations, memories, file contents, folders or keys.
 3. Read it, then send it with your question.
 

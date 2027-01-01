@@ -13,7 +13,7 @@ only what signs and publishes a release.
 - **The `channels` release**, which holds `stable.json` and `beta.json`. The app reads one of them once a day, over
   HTTPS, to see whether a newer version exists. Each names a version, its notes, its installer's address in this
   repository and its update signature.
-- **The voice pack** (`voice-<version>`, such as `voice-1.0.1`): IyaanAI's voice, about 5 GB, in parts under
+- **The voice pack** (`voice-<version>`, such as `voice-1.0.2`): IyaanAI's voice, about 5 GB, in parts under
   2 GiB (`iyaanai-voice-<version>.iyvoice.001`, `.002`, …). The app downloads them only after you agree, checks
   each part's SHA-256 against the list inside the signed app, and installs them. You can also download the parts,
   join them in order into one file and use **Install from file** in the voice settings. Not published yet: the

@@ -23,10 +23,12 @@ Windows 10 is not supported in this version. IyaanAI 1.0 was measured on one kin
 3. Run the installer. It needs no administrator rights. It installs into your own profile (`%LOCALAPPDATA%\IyaanAI`).
 4. Read and accept the licence, then finish.
 
-IyaanAI starts in the system tray when you sign in to Windows. You can turn this off in **Settings > Start at sign-in**. The first start opens the setup; see [first-time-setup.md](first-time-setup.md).
+IyaanAI starts in the system tray when you sign in to Windows. You can turn this off in **Settings > General > Start at sign-in**. The first start opens the setup; see [first-time-setup.md](first-time-setup.md).
+
+The first start after an install or an update can take up to about 40 seconds, because Windows' virus scanner reads every new file once. The window says **Connecting...** meanwhile and goes on by itself. After that it takes about a second.
 
 ## Updates
-IyaanAI checks once a day for a signed update and tells you in **Settings > Updates**. Nothing installs until you press **Install**. An update never installs while a task is running, and it backs up your data first.
+IyaanAI checks once a day for a signed update and tells you in **Settings > Advanced > Updates**. Nothing installs until you press **Install and restart**. An update never installs while a task is running, and it backs up your data first.
 
 A stable version is offered stable versions only, and a beta is offered newer betas. **Get beta versions** in the same place changes that: betas arrive first and may have more problems.
 
@@ -35,7 +37,7 @@ You can also run a newer installer over the old version. Your data and settings 
 ## Uninstall
 Use **Windows Settings > Apps > Installed apps > IyaanAI > Uninstall**.
 
-Your memories, conversations and settings stay, so a reinstall gets them back. To remove them too, tick **Delete the application data** in the uninstaller. Export your data first if you might want it again (**Settings > Data > Export**).
+Your memories, conversations and settings stay, so a reinstall gets them back. To remove them too, tick **Delete the application data** in the uninstaller. Export your data first if you might want it again (**Settings > Privacy > Export and import**).
 
 ## Where your data is
 `%LOCALAPPDATA%\com.iyaanai.desktop\data`. It holds the database, encrypted API keys, backups and logs. Updates and reinstalls never touch it.
